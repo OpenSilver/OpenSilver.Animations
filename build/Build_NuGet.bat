@@ -29,12 +29,13 @@ IF "%~1" == "" (
 
 REM An empty OpenSilverVersion would replace the one in Directory.Build.props, so it's only passed when given.
 SET OpenSilverProperty=
-IF NOT "%OpenSilverPkgVersion%" == "" SET OpenSilverProperty=;OpenSilverVersion=%OpenSilverPkgVersion%
+IF NOT "%OpenSilverPkgVersion%" == "" SET OpenSilverProperty= -p:OpenSilverVersion=%OpenSilverPkgVersion%
 
 ECHO. 
 ECHO %ESC%[95mBuilding and packing %ESC%[0mOpenSilver.Animations %ESC%[95min %ESC%[0m%CFG% %ESC%[95mconfiguration%ESC%[0m
 ECHO. 
-msbuild %SRC_DIR%\OpenSilver.Animations.csproj -t:Pack -p:Configuration=%CFG%;PackageVersion=%PackageVersion%%OpenSilverProperty%;PackageOutputPath=%BUILD_DIR%output -verbosity:minimal -restore
+dotnet pack "%SRC_DIR%\OpenSilver.Animations.csproj" -c %CFG% -p:PackageVersion=%PackageVersion%%OpenSilverProperty% -o "%BUILD_DIR%output" -v minimal --nologo
+IF ERRORLEVEL 1 EXIT /b 1
 
 EXIT /b
 

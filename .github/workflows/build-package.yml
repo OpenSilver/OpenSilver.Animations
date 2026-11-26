@@ -16,7 +16,10 @@ jobs:
     if: github.repository_owner == 'OpenSilver'
     runs-on: windows-latest
     steps:
-      - uses: microsoft/setup-msbuild@v1.1
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.x'
+          dotnet-quality: 'ga'
       - name: Inject slug/short variables
         uses: rlespinasse/github-slug-action@v3.x
       - name: Fill vars

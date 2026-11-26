@@ -3,11 +3,11 @@
   <PropertyGroup>
     <!--
       The library needs OpenSilver's InternalHooks, which are internal and visible to this library
-      through InternalsVisibleTo. This is the first OpenSilver preview on MyGet that has them. To use a
-      local OpenSilver build from build\Build_Local_OpenSilver.bat, build with
+      through InternalsVisibleTo, so it is built against the OpenSilver it runs with (.NET 10 from this
+      preview on). To use a local OpenSilver build from build\Build_Local_OpenSilver.bat, build with
       -p:OpenSilverVersion=3.4.0-preview-animations-local.
     -->
-    <OpenSilverVersion Condition=" '$(OpenSilverVersion)' == '' ">3.4.0-preview-2026-10-29-113513-38ba1092</OpenSilverVersion>
+    <OpenSilverVersion Condition=" '$(OpenSilverVersion)' == '' ">3.4.0-preview-2026-11-26-113522-38977eab</OpenSilverVersion>
     <LangVersion>12</LangVersion>
   </PropertyGroup>
 
